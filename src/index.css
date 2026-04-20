@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Pinyon+Script&family=Italiana&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Romantic wedding palette */
+    --background: 36 38% 96%;           /* warm cream */
+    --foreground: 25 20% 28%;           /* muted brown */
+
+    --card: 36 38% 96%;
+    --card-foreground: 25 20% 28%;
+
+    --popover: 36 38% 96%;
+    --popover-foreground: 25 20% 28%;
+
+    --primary: 25 22% 32%;              /* deep muted brown */
+    --primary-foreground: 36 38% 96%;
+
+    --secondary: 12 35% 88%;            /* soft blush */
+    --secondary-foreground: 25 22% 32%;
+
+    --muted: 30 20% 90%;
+    --muted-foreground: 25 15% 45%;
+
+    --accent: 8 45% 78%;                /* dusty rose */
+    --accent-foreground: 25 22% 32%;
+
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 36 38% 96%;
+
+    --border: 25 20% 75%;
+    --input: 25 20% 75%;
+    --ring: 8 45% 78%;
+
+    --radius: 0.5rem;
+
+    /* Wedding-specific tokens */
+    --blush: 8 55% 86%;
+    --blush-deep: 8 45% 72%;
+    --cream: 36 38% 96%;
+    --cream-deep: 34 30% 92%;
+    --script-brown: 22 30% 30%;
+    --divider: 25 20% 60%;
+
+    --gradient-paper: radial-gradient(ellipse at top left, hsl(8 50% 94% / 0.5), transparent 50%),
+                      radial-gradient(ellipse at bottom right, hsl(30 40% 90% / 0.6), transparent 60%),
+                      linear-gradient(180deg, hsl(36 38% 96%), hsl(34 30% 93%));
+
+    --shadow-soft: 0 10px 40px -15px hsl(25 30% 30% / 0.15);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Cormorant Garamond', serif;
+    font-feature-settings: "liga", "dlig";
+  }
+}
+
+@layer utilities {
+  .font-script {
+    font-family: 'Pinyon Script', cursive;
+  }
+  .font-display {
+    font-family: 'Italiana', serif;
+  }
+  .font-serif-elegant {
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .tracking-widest-xl {
+    letter-spacing: 0.45em;
+  }
+  .paper-texture {
+    background-image: var(--gradient-paper),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.32 0 0 0 0 0.25 0 0 0 0.06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-blend-mode: multiply;
+  }
+  .text-balance { text-wrap: balance; }
+}
+
+@layer components {
+  .divider-line {
+    @apply inline-block h-px bg-[hsl(var(--divider))] opacity-60;
+  }
+}
